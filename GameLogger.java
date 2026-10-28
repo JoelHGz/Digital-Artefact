@@ -3,6 +3,9 @@ public class GameLogger
 {
      static String[] games = new String[100]; //creates games array for games to be stored in
      static int gameCount = 0; //count of games
+
+     static double[] ratings = new double[100]; //creates ratings array for ratings to be stored in, parallel to games
+     static int ratingCount = 0;
      public static void main(String[] args) 
      {
           System.out.println("This a system to log and rate games!"); //welcome message
@@ -34,7 +37,7 @@ public class GameLogger
                     }
                     break;
                     case 2:
-                    viewLog();
+                    viewLog(scanner);
                     userResponse = scanner.nextLine();
                     if (userResponse.equals("N"))
                     {
@@ -43,7 +46,7 @@ public class GameLogger
                     }
                     break;
                     case 3:
-                    searchGames();
+                    searchGames(scanner);
                     userResponse = scanner.nextLine();
                     if (userResponse.equals("N"))
                     {
@@ -52,7 +55,7 @@ public class GameLogger
                     }
                     break;
                     case 4:
-                    showStats();
+                    showStats(scanner);
                     userResponse = scanner.nextLine();
                     if (userResponse.equals("N"))
                     {
@@ -78,19 +81,40 @@ public class GameLogger
           System.out.println("Do you want to continue (Y/N)");
      }
 
-     public static void viewLog()
+     public static void viewLog(Scanner scanner)
      {
-          System.out.println(games);
+          System.out.println("Games you have logged:");
+          for (int i = 0; i < gameCount; i++) //loop cycles through the count of games and if filled in array, will display
+          {
+               System.out.println((i+1) + ". " + games[i]); //displays the i item in array and adds one to the number to display from 1. onwards
+               System.out.println(" ");
+          }
+          System.out.println("Would you like to add a rating? (Y/N)");
+          String addRating = scanner.nextLine();
+          if (addRating.equals("Y")) //If user selects Y they can add a rating
+          {
+               System.out.println("Pick a game using its' number to add a rating");
+               int choice = scanner.nextInt() - 1; //takes the number the user has inputted and -1 to correspond to actual position in array.
+               while (choice < 0 || choice >= games.length)
+               {
+                    System.out.println("This game does not exist, please select again");
+                    choice = scanner.nextInt() - 1; //asks user to choose again if choice doesn't exist
+               }
+               
+               System.out.println("Please enter a rating out of 10 for " + games[choice]);
+               ratings[choice] = scanner.nextDouble(); //User input gives a rating for game
+               System.out.println("You have rated " + games[choice] + " " + ratings[choice] +  "/10!"); //tells the user what they have rated the game /10
+          }
           System.out.println("Do you want to continue (Y/N)");
      }
 
-     public static void searchGames()
+     public static void searchGames(Scanner scanner)
      {
           System.out.println("");
           System.out.println("Do you want to continue (Y/N)");
      }
 
-     public static void showStats()
+     public static void showStats(Scanner scanner)
      {
           System.out.println("");
           System.out.println("Do you want to continue (Y/N)");
