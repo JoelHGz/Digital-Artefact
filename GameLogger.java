@@ -145,7 +145,7 @@ public class GameLogger
           }
 
           System.out.println("These are your stats for each game");
-          System.out.println("You have logged a total of " + gameCount + " game so far!"); //Displays
+          System.out.println("You have logged a total of " + gameCount + " game so far!"); //Displays gameCount (number of items in with an entry in games array)
           System.out.println("Do you want to continue (Y/N)");
      }
 
