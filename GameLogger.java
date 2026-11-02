@@ -20,12 +20,13 @@ public class GameLogger
           System.out.println("Option 1: Add game");
           System.out.println("Option 2: View log");
           System.out.println("Option 3: Search for a game and its status");
-          System.out.println("Option 4: Stats for your games");  //options given for user to choose from
+          System.out.println("Option 4: Stats for your games");
+          System.out.println("Option 5: Quit");  //options given for user to choose from
         
           boolean cont = true;     //boolean representing if the user will carry on or not
           while(cont) 
           {
-               System.out.println("Please select 1-4");
+               System.out.println("Please select 1-5");
                int choice = scanner.nextInt();         //selecting each option
                scanner.nextLine();
 
@@ -33,40 +34,24 @@ public class GameLogger
                {
                     case 1: 
                     addGame(scanner);
-                    String userResponse = scanner.nextLine();
-                    if (userResponse.equals("N"))
-                    {
-                         cont = false;
-                         System.out.println("Goodbye!");
-                    }
-                    break;
+                    break;     
+                    
                     case 2:
                     viewLog(scanner);
-                    userResponse = scanner.nextLine();
-                    if (userResponse.equals("N"))
-                    {
-                         cont = false;
-                         System.out.println("Goodbye!");
-                    }
                     break;
+                    
                     case 3:
                     searchGames(scanner);
-                    userResponse = scanner.nextLine();
-                    if (userResponse.equals("N"))
-                    {
-                         cont = false;
-                         System.out.println("Goodbye!");
-                    }
                     break;
+
                     case 4:
                     showStats(scanner);
-                    userResponse = scanner.nextLine();
-                    if (userResponse.equals("N"))
-                    {
-                         cont = false;
-                         System.out.println("Goodbye!");
-                    }
                     break;
+                    
+                    case 5:
+                    System.out.println("Goodbye!");
+                    return;
+          
                     default: System.out.println("Option does not exist, please select again"); //if choice not in scope gives another option
             
                }
@@ -96,7 +81,7 @@ public class GameLogger
                     playedCount++; 
                }
 
-          System.out.println("Do you want to continue (Y/N)");
+          
      }
 
      public static void viewLog(Scanner scanner)
@@ -124,13 +109,11 @@ public class GameLogger
                ratings[choice] = scanner.nextDouble(); //User input gives a rating for game
                System.out.println("You have rated " + games[choice] + " " + ratings[choice] +  "/10!"); //tells the user what they have rated the game /10
           }
-          System.out.println("Do you want to continue (Y/N)");
      }
 
      public static void searchGames(Scanner scanner)
      {
           System.out.println(" ");
-          System.out.println("Do you want to continue (Y/N)");
      }
 
      public static void showStats(Scanner scanner)
@@ -146,7 +129,6 @@ public class GameLogger
 
           System.out.println("These are your stats for each game");
           System.out.println("You have logged a total of " + gameCount + " game so far!"); //Displays gameCount (number of items in with an entry in games array)
-          System.out.println("Do you want to continue (Y/N)");
      }
 
 
