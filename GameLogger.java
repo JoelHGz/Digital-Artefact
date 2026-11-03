@@ -12,7 +12,9 @@ public class GameLogger
 
      public static void main(String[] args) 
      {
+          System.out.println("====================================");
           System.out.println("This a system to log and rate games!"); //welcome message
+          System.out.println("====================================");
 
           Scanner scanner = new Scanner(System.in); //scanner creation
 
@@ -79,7 +81,15 @@ public class GameLogger
                {
                     played[playedCount] = true; 
                     playedCount++; 
-               }
+               } else 
+                    {
+                         while (!"Y".equals(havePlayed) && !"N".equals(havePlayed)) //makes user enter until answer is Y or N
+                         {
+                         System.out.println("Invalid entry, please answer again");
+                         System.out.println("Have you played this game yet? (Y/N)");
+                         havePlayed = scanner.nextLine();
+                         }
+                    }
 
           
      }
@@ -113,7 +123,25 @@ public class GameLogger
 
      public static void searchGames(Scanner scanner)
      {
+          System.out.println("Please search for a game");
+
+          String userSearch = scanner.nextLine();
+          boolean foundGame = false;
           System.out.println(" ");
+          System.out.println("Games matching your search:");
+          for (int i = 0; i < gameCount; i++)
+          {
+              if (games[i].toLowerCase().contains(userSearch.toLowerCase())) //checks if user input is anywhere in any item in array
+              {
+               System.out.println(games[i]); //outputs games matching user search
+               foundGame = true;
+              }
+              
+          }
+          if (!foundGame)
+          {
+               System.out.println("No games found containing " + userSearch + "!");
+          }
      }
 
      public static void showStats(Scanner scanner)
