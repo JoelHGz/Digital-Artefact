@@ -1,14 +1,11 @@
+import java.util.ArrayList;
 import java.util.Scanner;
+
 public class GameLogger 
 {
-     static String[] games = new String[100]; //creates games array for games to be stored in
-     static int gameCount = 0; //count of games
-
-     static double[] ratings = new double[100]; //creates ratings array for ratings to be stored in, parallel to games
-     static int ratingCount = 0;
-
-     static boolean[] played = new boolean[100]; //creates ratings array for if a game has been played or not to be stored in, parallel to games
-     static int playedCount = 0;
+     static ArrayList<String> games = new ArrayList<>(); //stores each game title in a dynamic list
+     static ArrayList<Double> ratings = new ArrayList<>(); //stores ratings in the same order as the games list
+     static ArrayList<Boolean> played = new ArrayList<>(); //stores whether each game has been played, matching the games list
 
      public static void main(String[] args) 
      {
@@ -66,58 +63,54 @@ public class GameLogger
      {
           System.out.println("Here you can add a game to the list");
           System.out.println("What game would you like to add?");
-          games[gameCount] = scanner.nextLine(); //User input is added into the array
-          gameCount++; //User input is placed in next available slot
+          String gameName = scanner.nextLine(); //user input is stored as the new game title
+          games.add(gameName); //adds the game to the dynamic games list
+          ratings.add(0.0); //keeps the rating list aligned with each game entry
           System.out.println("Game added successfully!");
 
           System.out.println("Have you played this game yet? (Y/N)");
           String havePlayed = scanner.nextLine();
-          
+          while (!"Y".equals(havePlayed) && !"N".equals(havePlayed)) //keeps asking until the user gives a valid answer
+          {
+               System.out.println("Invalid entry, please answer again");
+               System.out.println("Have you played this game yet? (Y/N)");
+               havePlayed = scanner.nextLine();
+          }
+
           if (havePlayed.equals("N"))
           {
-             played[playedCount] = false; //if user answers N, Played becomes false
-             playedCount++;  //Played true/false is placed in next available slot
-          } else if (havePlayed.equals("Y"))
-               {
-                    played[playedCount] = true; 
-                    playedCount++; 
-               } else 
-                    {
-                         while (!"Y".equals(havePlayed) && !"N".equals(havePlayed)) //makes user enter until answer is Y or N
-                         {
-                         System.out.println("Invalid entry, please answer again");
-                         System.out.println("Have you played this game yet? (Y/N)");
-                         havePlayed = scanner.nextLine();
-                         }
-                    }
-
-          
+             played.add(false); //stores false in the matching played list slot
+          }
+          else
+          {
+             played.add(true); //stores true in the matching played list slot
+          }
      }
 
      public static void viewLog(Scanner scanner)
      {
           System.out.println("Games you have logged:");
-          for (int i = 0; i < gameCount; i++) //loop cycles through the count of games and if filled in array, will display
+          for (int i = 0; i < games.size(); i++) //loops through each item in the games list
           {
-               System.out.println((i+1) + ". " + games[i] ); //displays the i item in games array and adds one to the number to display from 1. onwards
-               System.out.println("Played = " + played[i]); //displays the i item in played array that corresponds to i item in games array.
+               System.out.println((i+1) + ". " + games.get(i)); //displays the game title at the current list position
+               System.out.println("Played = " + played.get(i)); //shows the matching played status for that game
                System.out.println(" ");
           }
           System.out.println("Would you like to add a rating? (Y/N)");
           String addRating = scanner.nextLine();
-          if (addRating.equals("Y")) //If user selects Y they can add a rating
+          if (addRating.equals("Y")) //if the user wants to rate a game, they can do so here
           {
                System.out.println("Pick a game using its' number to add a rating");
-               int choice = scanner.nextInt() - 1; //takes the number the user has inputted and -1 to correspond to actual position in array.
-               while (choice < 0 || choice >= games.length)
+               int choice = scanner.nextInt() - 1; //converts the menu number back to the matching list index
+               while (choice < 0 || choice >= games.size())
                {
                     System.out.println("This game does not exist, please select again");
-                    choice = scanner.nextInt() - 1; //asks user to choose again if choice doesn't exist
+                    choice = scanner.nextInt() - 1; //asks the user to choose again if the index is invalid
                }
                
-               System.out.println("Please enter a rating out of 10 for " + games[choice]);
-               ratings[choice] = scanner.nextDouble(); //User input gives a rating for game
-               System.out.println("You have rated " + games[choice] + " " + ratings[choice] +  "/10!"); //tells the user what they have rated the game /10
+               System.out.println("Please enter a rating out of 10 for " + games.get(choice));
+               ratings.set(choice, scanner.nextDouble()); //stores the new rating in the same index as the selected game
+               System.out.println("You have rated " + games.get(choice) + " " + ratings.get(choice) + "/10!");
           }
      }
 
@@ -129,11 +122,11 @@ public class GameLogger
           boolean foundGame = false;
           System.out.println(" ");
           System.out.println("Games matching your search:");
-          for (int i = 0; i < gameCount; i++)
+          for (int i = 0; i < games.size(); i++)
           {
-              if (games[i].toLowerCase().contains(userSearch.toLowerCase())) //checks if user input is anywhere in any item in array
+              if (games.get(i).toLowerCase().contains(userSearch.toLowerCase())) //checks if the user input appears anywhere in a saved game title
               {
-               System.out.println(games[i]); //outputs games matching user search
+               System.out.println(games.get(i)); //prints any games that match the user's search
                foundGame = true;
               }
               
@@ -146,17 +139,8 @@ public class GameLogger
 
      public static void showStats(Scanner scanner)
      {
-          int gameCount = 0;
-          for (int i = 0; i < games.length; i++) //searches through the array
-          {
-               if (games[i] != null ) //for each item in the array if it has something in it, game counter increases
-               {
-                    gameCount++;
-               }
-          }
-
           System.out.println("These are your stats for each game");
-          System.out.println("You have logged a total of " + gameCount + " game so far!"); //Displays gameCount (number of items in with an entry in games array)
+          System.out.println("You have logged a total of " + games.size() + " game(s) so far!"); //shows how many games are currently stored in the list
      }
 
 
