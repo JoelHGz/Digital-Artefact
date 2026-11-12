@@ -15,17 +15,12 @@ public class GameLogger
 
           Scanner scanner = new Scanner(System.in); //scanner creation
 
-          System.out.println("You now have 4 choices");
-          System.out.println("Option 1: Add game");
-          System.out.println("Option 2: View log");
-          System.out.println("Option 3: Search for a game and its status");
-          System.out.println("Option 4: Stats for your games");
-          System.out.println("Option 5: Quit");  //options given for user to choose from
+          System.out.println("You now have 5 choices");
         
           boolean cont = true;     //boolean representing if the user will carry on or not
           while(cont) 
           {
-               System.out.println("Please select 1-5");
+               printMenu(scanner);
                int choice = scanner.nextInt();         //selecting each option
                scanner.nextLine();
 
@@ -68,16 +63,16 @@ public class GameLogger
           ratings.add(0.0); //keeps the rating list aligned with each game entry
           System.out.println("Game added successfully!");
 
-          System.out.println("Have you played this game yet? (Y/N)");
-          String havePlayed = scanner.nextLine();
-          while (!"Y".equals(havePlayed) && !"N".equals(havePlayed)) //keeps asking until the user gives a valid answer
+          System.out.println("Have you played this game yet? (Yes/No)");
+          String havePlayed = scanner.nextLine().toLowerCase();
+          while (!"Yes".toLowerCase().equals(havePlayed) && !"No".toLowerCase().equals(havePlayed)) //keeps asking until the user gives a valid answer
           {
                System.out.println("Invalid entry, please answer again");
-               System.out.println("Have you played this game yet? (Y/N)");
-               havePlayed = scanner.nextLine();
+               System.out.println("Have you played this game yet? (Yes/No)");
+               havePlayed = scanner.nextLine().toLowerCase();
           }
 
-          if (havePlayed.equals("N"))
+          if (havePlayed.equals("No".toLowerCase()))
           {
              played.add(false); //stores false in the matching played list slot
           }
@@ -93,12 +88,19 @@ public class GameLogger
           for (int i = 0; i < games.size(); i++) //loops through each item in the games list
           {
                System.out.println((i+1) + ". " + games.get(i)); //displays the game title at the current list position
-               System.out.println("Played = " + played.get(i)); //shows the matching played status for that game
-               System.out.println(" ");
+               if (played.get(i).equals(true))
+               {
+                    System.out.println("Played"); //shows the matching played status for that game
+               } else if (played.get(i).equals(false))
+               {
+                    System.out.println("Not Played"); //shows the matching played status for that game
+               }
+                System.out.println(" ");
           }
-          System.out.println("Would you like to add a rating? (Y/N)");
-          String addRating = scanner.nextLine();
-          if (addRating.equals("Y")) //if the user wants to rate a game, they can do so here
+          System.out.println("Would you like to add a rating? (Yes/No)");
+          
+          String addRating = scanner.nextLine().toLowerCase();
+          if (addRating.toLowerCase().equals("yes")) //if the user wants to rate a game, they can do so here
           {
                System.out.println("Pick a game using its' number to add a rating");
                int choice = scanner.nextInt() - 1; //converts the menu number back to the matching list index
@@ -108,9 +110,21 @@ public class GameLogger
                     choice = scanner.nextInt() - 1; //asks the user to choose again if the index is invalid
                }
                
+               if (played.get(choice) == true)
+               {
                System.out.println("Please enter a rating out of 10 for " + games.get(choice));
                ratings.set(choice, scanner.nextDouble()); //stores the new rating in the same index as the selected game
+               while (ratings.get(choice) > 10)
+                    {
+                    System.out.println("Please enter a rating between 0 and 10!");
+                    ratings.set(choice, scanner.nextDouble());
+                    }
                System.out.println("You have rated " + games.get(choice) + " " + ratings.get(choice) + "/10!");
+               } else 
+               {
+                    System.out.println("You cannot rate a game you haven't played!");
+               }
+
           }
      }
 
@@ -139,11 +153,30 @@ public class GameLogger
 
      public static void showStats(Scanner scanner)
      {
-          System.out.println("These are your stats for each game");
+          System.out.println("These are your stats for your games");
           System.out.println("You have logged a total of " + games.size() + " game(s) so far!"); //shows how many games are currently stored in the list
+          
+          int i = 0;
+          int count = 0;
+          for (played.get(i); i < played.size(); i++)
+          {
+               if (played.get(i))
+               {
+                    count ++;
+               }
+          }
+          System.out.println("You have played " + count + " games " + "out of " + games.size() + " you have logged." );
      }
 
-
+     public static void printMenu(Scanner scanner)
+     {
+          System.out.println("Please select 1-5");
+          System.out.println("Option 1: Add game");
+          System.out.println("Option 2: View log");
+          System.out.println("Option 3: Search for a game and its status");
+          System.out.println("Option 4: Stats for your games");
+          System.out.println("Option 5: Quit");  //options given for user to choose from
+     }
 
 
 
