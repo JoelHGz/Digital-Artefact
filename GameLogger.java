@@ -20,12 +20,11 @@ public class GameLogger
           {
                printMenu(scanner);
                int choice = intCheck(scanner);         //selecting each option
-               scanner.nextLine();
 
                switch(choice) 
                {
                     case 1: 
-                    addGame(scanner);
+                    editGame(scanner);
                     break;     
                     
                     case 2:
@@ -52,9 +51,14 @@ public class GameLogger
           }
      }
 
-     public static void addGame(Scanner scanner)
+     public static void editGame(Scanner scanner)
      {
-          System.out.println("Here you can add a game to the list");
+          System.out.println("Here you can add or edit a game in list");
+          System.out.println("Would you like to add, edit or delete a game?");
+          String userResponse = scanner.nextLine().toLowerCase();
+          
+          if (userResponse.toLowerCase().equals("add"))
+          {
           System.out.println("What game would you like to add?");
           String gameName = scanner.nextLine(); //user input is stored as the new game title
           
@@ -70,6 +74,29 @@ public class GameLogger
           games.add(new Game(gameName, hasPlayed)); //adds values to game object
           
           System.out.println("Game added successfully!");
+          }
+          else if (userResponse.toLowerCase().equals("edit"))
+          {
+               for (int i = 0; i < games.size(); i++) //loops through each item in the games list
+          {
+               System.out.println((i+1) + ". " + games.get(i)); //displays the game title at the current list position
+          }
+
+          System.out.println("Which game would you like to edit (select using its number)");
+          int gameToEdit = scanner.nextInt(); 
+          }
+          else if (userResponse.toLowerCase().equals("delete"))
+          {
+               for (int i = 0; i < games.size(); i++) //loops through each item in the games list
+          {
+               System.out.println((i+1) + ". " + games.get(i)); //displays the game title at the current list position
+          }
+
+          System.out.println("Which game would you like to delete (select using its number)");
+          int gameToDelete = scanner.nextInt();
+          games.remove(gameToDelete - 1); 
+          System.out.println("Successfully deleted!");
+          }
      }
 
      public static void viewLog(Scanner scanner)
@@ -181,9 +208,9 @@ public class GameLogger
      public static void printMenu(Scanner scanner)
      {
           System.out.println("Please select 1-5");
-          System.out.println("Option 1: Add game");
+          System.out.println("Option 1: Add or edit a game");
           System.out.println("Option 2: View log");
-          System.out.println("Option 3: Search for a game and its status");
+          System.out.println("Option 3: Search for a game and its stats");
           System.out.println("Option 4: Stats for your games");
           System.out.println("Option 5: Quit");  //options given for user to choose from
      }
@@ -202,9 +229,6 @@ public class GameLogger
                }
           }
      }
-
-
-
 
 
 
