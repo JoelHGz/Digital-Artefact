@@ -4,6 +4,7 @@ import java.util.Scanner;
 public class GameLogger 
 {
      static ArrayList<Game> games = new ArrayList<>(); //each item in array list has a title, rating and played status
+     static ArrayList<Account> users = new ArrayList<>();
 
      public static void main(String[] args) 
      {
@@ -19,7 +20,12 @@ public class GameLogger
           Game pragmata = new Game("Pragmata", false);
           games.add(pragmata);
           
+          Admin testAdmin = new Admin("Bob", "Password");
+          users.add(testAdmin);
 
+          Admin testAdmin2 = new Admin("Kevin", "Password1");
+          users.add(testAdmin2);
+          System.out.println(testAdmin2.getAccountID());
 
 
           System.out.println("====================================");
