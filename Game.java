@@ -1,6 +1,6 @@
 public class Game 
 {
-    private String title;   //all private so only this class can change it
+    private String title;   //all private so only this class can change it if on its own
     private double rating;
     private boolean played;
 

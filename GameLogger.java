@@ -7,6 +7,21 @@ public class GameLogger
 
      public static void main(String[] args) 
      {
+           // Create Games
+          Game bloodbourne = new Game("Bloodbourne", true);
+          bloodbourne.setRating(7.3);
+          games.add(bloodbourne);
+
+          Game rdr2 = new Game("Red Dead Redemption II", true);
+          rdr2.setRating(9.2);
+          games.add(rdr2);
+
+          Game pragmata = new Game("Pragmata", false);
+          games.add(pragmata);
+          
+
+
+
           System.out.println("====================================");
           System.out.println("This a system to log and rate games!"); //welcome message
           System.out.println("====================================");
@@ -49,6 +64,7 @@ public class GameLogger
         
         
           }
+          
      }
 
      public static void editGame(Scanner scanner)
@@ -84,6 +100,7 @@ public class GameLogger
 
           System.out.println("Which game would you like to edit (select using its number)");
           int gameToEdit = scanner.nextInt(); 
+          scanner.nextLine();
           }
           else if (userResponse.toLowerCase().equals("delete"))
           {
@@ -133,11 +150,13 @@ public class GameLogger
           {
                System.out.println("Please enter a rating out of 10 for " + selected.getTitle());
                double rating = scanner.nextDouble();
+               scanner.nextLine();
 
                while (rating < 0 || rating > 10)
                {
                     System.out.println("Please enter a rating between 0 and 10!");
                     rating = scanner.nextDouble();
+                    scanner.nextLine();
                }
                selected.setRating(rating);
                System.out.println("You have rated " + selected.getTitle() + " " + selected.getRating() + "/10!" );
