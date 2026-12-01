@@ -105,8 +105,15 @@ public class GameLogger
           }
 
           System.out.println("Which game would you like to edit (select using its number)");
-          int gameToEdit = scanner.nextInt(); 
-          scanner.nextLine();
+         int gameToEdit = intCheck(scanner);
+
+          System.out.println("What would you like to change");
+          String changeResponse = scanner.nextLine();
+
+          if (userResponse.toLowerCase().equals("title"))
+          {
+               
+          }
           }
           else if (userResponse.toLowerCase().equals("delete"))
           {
@@ -116,7 +123,7 @@ public class GameLogger
           }
 
           System.out.println("Which game would you like to delete (select using its number)");
-          int gameToDelete = scanner.nextInt();
+          int gameToDelete = intCheck(scanner);
           games.remove(gameToDelete - 1); 
           System.out.println("Successfully deleted!");
           }
@@ -143,11 +150,11 @@ public class GameLogger
           if (addRating.toLowerCase().equals("yes")) //if the user wants to rate a game, they can do so here
           {
                System.out.println("Pick a game using its' number to add a rating");
-               int choice = scanner.nextInt() - 1; //converts the menu number back to the matching list index
+               int choice = intCheck(scanner) - 1; //converts the menu number back to the matching list index
                while (choice < 0 || choice >= games.size())
                {
                     System.out.println("This game does not exist, please select again");
-                    choice = scanner.nextInt() - 1; //asks the user to choose again if the index is invalid
+                    choice = intCheck(scanner) - 1; //asks the user to choose again if the index is invalid
                }
                
           Game selected = games.get(choice); //variable representing seletced game
@@ -161,8 +168,7 @@ public class GameLogger
                while (rating < 0 || rating > 10)
                {
                     System.out.println("Please enter a rating between 0 and 10!");
-                    rating = scanner.nextDouble();
-                    scanner.nextLine();
+                    rating = doubleCheck(scanner);
                }
                selected.setRating(rating);
                System.out.println("You have rated " + selected.getTitle() + " " + selected.getRating() + "/10!" );
@@ -255,6 +261,20 @@ public class GameLogger
           }
      }
 
+      public static double doubleCheck(Scanner scanner) //method to check if value is double
+     {
+          while (true)
+          {
+               try
+               {
+                    return Double.parseDouble(scanner.nextLine());
+               }
+               catch (NumberFormatException e)
+               {
+                    System.out.println("Please enter a valid numerical rating!");
+               }
+          }
+     }
 
 
 }
