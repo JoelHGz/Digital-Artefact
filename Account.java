@@ -12,7 +12,7 @@ public class Account
     public Account(String username, String accountPassword)
     {
         //setters
-        this.accountID = accountID;
+        setAccountID();
         this.username = username;
         this.accountPassword = accountPassword;
     }
