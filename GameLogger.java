@@ -8,6 +8,8 @@ public class GameLogger
 
      public static void main(String[] args) 
      {
+          Scanner scanner = new Scanner(System.in); //scanner creation
+
            // Create Games
           Game bloodbourne = new Game("Bloodbourne", true);
           bloodbourne.setRating(7.3);
@@ -20,56 +22,18 @@ public class GameLogger
           Game pragmata = new Game("Pragmata", false);
           games.add(pragmata);
           
-          Admin testAdmin = new Admin("Bob", "Password");
+          Admin testAdmin = new Admin("Bob", "Password", true);
           users.add(testAdmin);
 
-          Admin testAdmin2 = new Admin("Kevin", "Password1");
+          Admin testAdmin2 = new Admin("Kevin", "Password1", true);
           users.add(testAdmin2);
-          System.out.println(testAdmin2.getAccountID());
 
-
-          System.out.println("====================================");
-          System.out.println("This a system to log and rate games!"); //welcome message
-          System.out.println("====================================");
-
-          Scanner scanner = new Scanner(System.in); //scanner creation
-
-          System.out.println("You now have 5 choices");
-        
-          boolean cont = true;     //boolean representing if the user will carry on or not
-          while(cont) 
-          {
-               printMenu(scanner);
-               int choice = intCheck(scanner);         //selecting each option
-
-               switch(choice) 
-               {
-                    case 1: 
-                    editGame(scanner);
-                    break;     
-                    
-                    case 2:
-                    viewLog(scanner);
-                    break;
-                    
-                    case 3:
-                    searchGames(scanner);
-                    break;
-
-                    case 4:
-                    showStats(scanner);
-                    break;
-                    
-                    case 5:
-                    System.out.println("Goodbye!");
-                    return;
+          BasicUser testUser = new BasicUser("Joe", "Password", false);
+          users.add(testUser);
           
-                    default: System.out.println("Option does not exist, please select again"); //if choice not in scope gives another option
-            
-               }
-        
-        
-          }
+          login(scanner);
+
+          
           
      }
 
@@ -105,15 +69,23 @@ public class GameLogger
           }
 
           System.out.println("Which game would you like to edit (select using its number)");
-         int gameToEdit = intCheck(scanner);
+         int gameToEdit = intCheck(scanner) -1;
 
-          System.out.println("What would you like to change");
+          System.out.println("What would you like to change?");
           String changeResponse = scanner.nextLine();
 
-          if (userResponse.toLowerCase().equals("title"))
+          if (changeResponse.toLowerCase().equals("title"))
           {
-               
-          }
+               System.out.println("What would you like the new title to be");
+               String newtitle = scanner.nextLine();
+               games.get(gameToEdit).setTitle(newtitle);
+               System.out.println("Title update!");
+          } else if (changeResponse.toLowerCase().equals("rating"))
+               {
+                    System.out.println("Please enter the new rating out of 10");
+                    double newRating = doubleCheck(scanner);
+                    games.get(gameToEdit).setRating(newRating);
+               }
           }
           else if (userResponse.toLowerCase().equals("delete"))
           {
@@ -276,5 +248,151 @@ public class GameLogger
           }
      }
 
+     public static void baseUserMenu(Scanner scanner)
+     {
+          System.out.println("====================================");
+          System.out.println("This a system to log and rate games!"); //welcome message
+          System.out.println("====================================");
+
+          System.out.println("You now have 5 choices");
+        
+          boolean cont = true;     //boolean representing if the user will carry on or not
+          while(cont) 
+          {
+               printMenu(scanner);
+               int choice = intCheck(scanner);         //selecting each option
+
+               switch(choice) 
+               {
+                    case 1: 
+                    editGame(scanner);
+                    break;     
+                    
+                    case 2:
+                    viewLog(scanner);
+                    break;
+                    
+                    case 3:
+                    searchGames(scanner);
+                    break;
+
+                    case 4:
+                    showStats(scanner);
+                    break;
+                    
+                    case 5:
+                    System.out.println("Goodbye!");
+                    return;
+          
+                    default: System.out.println("Option does not exist, please select again"); //if choice not in scope gives another option
+            
+               }
+        
+        
+          }
+     }
+
+     public static void login(Scanner scanner)
+     {
+               System.out.println("Please enter your username");
+               String username = scanner.nextLine();
+               System.out.println("Please now enter your password");
+               String password = scanner.nextLine();
+
+               for (int i = 0; i < users.size(); i++)
+               {
+                    Account currentUser = users.get(i);
+
+                    if (currentUser.getUsername().equals(username) && currentUser.getAccountPassword().equals(password) && currentUser.isAdmin() == true)
+                    {
+                         System.out.println("Welcome " + currentUser.getUsername() + "!" + " You are an admin");
+                         AdminMenu(scanner);
+                    } else if (currentUser.getUsername().equals(username) && currentUser.getAccountPassword().equals(password) && currentUser.isAdmin() == false)
+                         {
+                              System.out.println("Welcome " + currentUser.getUsername() + "!");
+                              baseUserMenu(scanner);
+                         } 
+               }
+     
+          
+     }
+
+     public static void AdminMenu(Scanner scanner)
+     {
+          System.out.println("=========================================");
+          System.out.println("Welcome Admin, what would you like to do?"); //welcome message
+          System.out.println("=========================================");
+
+          boolean cont = true;     //boolean representing if the user will carry on or not
+          while(cont) 
+          {
+               printAdminMenu(scanner);
+               int choice = intCheck(scanner);         //selecting each option
+               switch(choice) 
+               {
+                    case 1: 
+                    addUser(scanner);
+                    break;     
+                    
+                    case 2:
+                    editUser(scanner);
+                    break;
+          
+                    default: System.out.println("Option does not exist, please select again"); //if choice not in scope gives another option
+            
+               }
+        
+        
+          }
+     }
+
+     public static void addUser(Scanner scanner)
+     {
+          System.out.println("Here you can add a user");
+          System.out.println("Please set a username for a new user");
+          String newUsername = scanner.nextLine();
+          System.out.println("What would you like " + newUsername + "'s password to be?");
+          String newpass = scanner.nextLine();
+          
+          users.add(new BasicUser(newUsername, newpass, false));
+
+          login(scanner);
+     }
+
+     public static void editUser(Scanner scanner)
+     {
+           System.out.println("Here you can edit a user");
+          System.out.println("Please select the AccountID of the user you wish to edit");
+
+           for (int i = 0; i < users.size(); i++) //loops through each item in the games list
+          {
+               System.out.println((i+1) + ". " + users.get(i).getUsername()); //displays the users at the current list position
+          }
+
+          System.out.println("Which user would you like to edit (select using their number)");
+          int userToEdit = intCheck(scanner) - 1;
+
+          System.out.println("What would you like to change");
+          String changeResponse = scanner.nextLine();
+
+          if (changeResponse.toLowerCase().equals("username"))
+          {
+               System.out.println("What would you like to change it to?");
+               String newUsername = scanner.nextLine();
+               users.get(userToEdit).setUsername(newUsername);
+
+          }
+     }
+
+
+
+
+     public static void printAdminMenu(Scanner scanner)
+     {
+          System.out.println("Please select 1-5");
+          System.out.println("Option 1: Add a User");
+          System.out.println("Option 2: Edit a User");
+     }
+     
 
 }

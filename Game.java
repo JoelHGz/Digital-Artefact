@@ -38,6 +38,11 @@ public class Game
         this.rating = rating; //Makes sure all ratings begin as -1 (not rated)
      }
 
+     public void setTitle(String title)
+     {
+      this.title = title;
+     }
+
      public boolean isRated()
      {
         return rating >= 0;
