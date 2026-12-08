@@ -303,18 +303,22 @@ public class GameLogger
                {
                     Account currentUser = users.get(i);
 
-                    if (currentUser.getUsername().equals(username) && currentUser.getAccountPassword().equals(password) && currentUser.isAdmin() == true)
+                    if (currentUser.getUsername().equals(username) && currentUser.getAccountPassword().equals(password))
                     {
-                         System.out.println("Welcome " + currentUser.getUsername() + "!" + " You are an admin");
-                         AdminMenu(scanner);
-                    } else if (currentUser.getUsername().equals(username) && currentUser.getAccountPassword().equals(password) && currentUser.isAdmin() == false)
+                         System.out.println("Welcome " + username + "!");
+
+                         if (currentUser.isAdmin())
                          {
-                              System.out.println("Welcome " + currentUser.getUsername() + "!");
-                              baseUserMenu(scanner);
-                         } 
-               }
-     
-          
+                              System.out.println("You are an admin!");
+                              AdminMenu(scanner);
+                         } else
+                              {
+                                   baseUserMenu(scanner);
+                              } return;
+                    }
+               } System.out.println("No such combination exits, please try again");
+               login(scanner);
+       
      }
 
      public static void AdminMenu(Scanner scanner)
@@ -337,6 +341,10 @@ public class GameLogger
                     case 2:
                     editUser(scanner);
                     break;
+
+                    case 3:
+                    System.out.println("Goodbye!");
+                    return;
           
                     default: System.out.println("Option does not exist, please select again"); //if choice not in scope gives another option
             
@@ -351,12 +359,22 @@ public class GameLogger
           System.out.println("Here you can add a user");
           System.out.println("Please set a username for a new user");
           String newUsername = scanner.nextLine();
+           while (newUsername.length() < 3)
+          {
+               System.out.println("Please re-enter password, must be more than 3 or more characters!");
+               newUsername = scanner.nextLine();
+          }
           System.out.println("What would you like " + newUsername + "'s password to be?");
-          String newpass = scanner.nextLine();
+          String newPass = scanner.nextLine();
+          while (newPass.length() < 8)
+          {
+               System.out.println("Please re-enter password, must be 8 or more characters!");
+               newPass = scanner.nextLine();
+          }
           
-          users.add(new BasicUser(newUsername, newpass, false));
+          users.add(new BasicUser(newUsername, newPass, false));
 
-          login(scanner);
+          AdminMenu(scanner);
      }
 
      public static void editUser(Scanner scanner)
@@ -379,9 +397,25 @@ public class GameLogger
           {
                System.out.println("What would you like to change it to?");
                String newUsername = scanner.nextLine();
-               users.get(userToEdit).setUsername(newUsername);
-
+                while (newUsername.length() < 3)
+          {
+               System.out.println("Please re-enter password, must be more than 3 or more characters!");
+               newUsername = scanner.nextLine();
           }
+               users.get(userToEdit).setUsername(newUsername);
+          } else if (changeResponse.toLowerCase().equals("password"))
+          {
+               System.out.println("What would you like to change it to?");
+               String newPass = scanner.nextLine();
+                while (newPass.length() < 8)
+                {
+                    System.out.println("Please re-enter password, must be 8 or more characters!");
+                    newPass = scanner.nextLine();
+                }
+                users.get(userToEdit).setPassword(newPass);
+          }
+
+          AdminMenu(scanner);
      }
 
 
